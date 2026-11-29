@@ -1,17 +1,11 @@
-<div align="center">
-
 # Windows Endpoint Triage & Threat Intelligence Analyzer
 
 **A Python-based DFIR workbench for Windows endpoint investigations.**
-
-![Project banner](assets/dashboard-banner.jpg)
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit)](https://streamlit.io/)
 [![Database](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)](https://sqlite.org/)
 [![Focus](https://img.shields.io/badge/Focus-DFIR%20%7C%20Threat%20Hunting-0A66C2)](#)
-
-</div>
 
 ## Overview
 
