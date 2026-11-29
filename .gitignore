@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/settings.json
+config/*local*
+secrets/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local databases and investigation output
+*.db
+*.sqlite
+*.sqlite3
+output/
+reports/*
+!reports/.gitkeep
+case-data/
+evidence/
+Triage-Shared/
+Triage-Evidence/
+
+# Windows and editor files
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
