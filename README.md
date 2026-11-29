@@ -37,12 +37,18 @@ This project supports authorized Windows endpoint triage by parsing event-log ev
 
 ```text
 .
+├── app.py                  # Streamlit dashboard
 ├── assets/                 # Dashboard banner artwork
+├── config/                 # Local settings and synthetic IOC examples
+├── database/               # SQLite database manager
 ├── docs/                   # Architecture, workflow, security and setup docs
+├── modules/                # Analysis and correlation modules
+├── parsers/                # Windows event-log parsers
+├── tests/                  # Test scripts
 └── requirements.txt        # Python dependencies
 ```
 
-> The complete application source is prepared as a separate source archive from the reviewed project ZIP. It is not yet committed to this repository; see the current release/commit history before treating this repository as a complete runnable application.
+**Complete source package:** [Download Windows-Triage-Analyzer-source-reviewed.zip](Windows-Triage-Analyzer-source-reviewed.zip). The archive contains the reviewed Python application, modules, parsers, tests, configuration examples, requirements, and dashboard banner asset.
 
 ## Quick start (Windows)
 
@@ -57,7 +63,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The dashboard expects a local SQLite case database at `database/triage.db`. A fresh clone does not contain case records or forensic evidence. Configure evidence paths in `config/settings.json` after adding the application source.
+The dashboard expects a local SQLite case database at `database/triage.db`. A fresh clone does not contain case records or forensic evidence. Extract the source archive into the repository directory, install dependencies, and configure evidence paths in `config/settings.json` for your own authorized lab.
 
 ### Hayabusa integration
 
