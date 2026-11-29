@@ -1,97 +1,105 @@
+<div align="center">
+
 # Windows Endpoint Triage & Threat Intelligence Analyzer
 
-A Windows digital-forensics and incident-response (DFIR) project for collecting endpoint evidence, parsing Windows event logs, correlating security activity, matching indicators of compromise (IOCs), and presenting investigation results through a Streamlit dashboard.
+**A Python-based DFIR workbench for Windows endpoint investigations.**
 
-> **Project status:** Documentation and repository foundation are in place. The complete application source is not yet published in this repository. It will be added after the local project is reviewed and sanitized. Features described below reflect the current project workflow; availability may depend on the uploaded source version and evidence collected.
+![Project banner](assets/dashboard-banner.jpg)
 
-## Objectives
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit)](https://streamlit.io/)
+[![Database](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)](https://sqlite.org/)
+[![Focus](https://img.shields.io/badge/Focus-DFIR%20%7C%20Threat%20Hunting-0A66C2)](#)
 
-- Support repeatable Windows endpoint triage and investigation.
-- Preserve evidence integrity through SHA-256 hashing.
-- Parse Windows Security and Sysmon EVTX evidence.
-- Integrate Hayabusa timeline detections.
-- Correlate account lifecycle, authentication, process, network, and DNS activity.
-- Compare observed indicators with a local IOC dataset.
-- Consolidate findings into risk-oriented investigation results.
-- Store case data in SQLite and present it through a Streamlit dashboard.
+</div>
 
-## Investigation workflow
+## Overview
 
-1. **Evidence acquisition** — collect authorized Windows event logs and application inventory data.
-2. **Integrity verification** — calculate and record SHA-256 hashes before analysis.
-3. **Parsing and detection** — parse supported EVTX sources and process Hayabusa JSON output.
-4. **Correlation** — examine account changes, logons, processes, network connections, DNS queries, and related activity.
-5. **Threat-intelligence checks** — compare supported observables against configured local IOCs.
-6. **Risk triage** — consolidate detections and correlated findings for analyst review.
-7. **Case review** — store results in SQLite and explore them in the Streamlit dashboard.
+This project supports authorized Windows endpoint triage by parsing event-log evidence, correlating related activity, checking configured indicators of compromise (IOCs), consolidating risk findings, and presenting case results in a Streamlit dashboard.
 
-See [DFIR Workflow](docs/DFIR_WORKFLOW.md), [Architecture](docs/ARCHITECTURE.md), and [Evidence Handling](docs/EVIDENCE_HANDLING.md).
+## Dashboard capabilities
 
-## Current project capabilities
+- **Overview** — case metadata, key metrics, and risk-severity distribution.
+- **Login Activity** — successful and failed authentication activity.
+- **Activity Timeline** — correlated process, network, and DNS activity.
+- **Risk Findings** — prioritized detections for analyst review.
+- **Account Security** — account lifecycle and privileged-group context.
+- **IOC Intelligence** — local IP/domain indicator matching.
+- **Application Inventory** — installed application inventory.
 
-The development workflow has included:
+## Analysis workflow
 
-- Windows Security EVTX parsing.
-- Sysmon EVTX parsing.
-- Hayabusa JSON result loading and severity/event summaries.
-- Account lifecycle correlation, including account creation, privileged-group changes, and deletion events.
-- Login activity analysis.
-- Process, network, and DNS event analysis.
-- Local IOC matching.
-- Activity correlation and consolidated risk findings.
-- SQLite case storage.
-- Streamlit dashboard views for investigation summaries and findings.
+1. Collect authorized Windows Security and Sysmon EVTX files plus an application inventory export.
+2. Preserve evidence integrity with SHA-256 hashes as part of the collection workflow.
+3. Parse Security and Sysmon events and load Hayabusa timeline JSON.
+4. Analyze logons, account lifecycle, processes, network connections, and DNS queries.
+5. Match observed indicators against the local IOC configuration.
+6. Correlate activity and consolidate risk findings.
+7. Store investigation results in SQLite and review them in the dashboard.
 
-**Important:** A capability being listed here does not guarantee that every module is present in this repository yet. The source code and tests will be published after the sanitized project archive is supplied and reviewed.
-
-## Technology
-
-- Python
-- Streamlit
-- SQLite
-- Windows Event Logs (EVTX)
-- Sysmon
-- [Hayabusa](https://github.com/Yamato-Security/hayabusa)
-- python-evtx
-- pandas
-
-Exact dependency versions and tested setup instructions will be documented with the source release.
-
-## Repository layout
+## Repository structure
 
 ```text
 .
-├── README.md
-├── .gitignore
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── CONTRIBUTING.md
-    ├── DFIR_WORKFLOW.md
-    ├── EVIDENCE_HANDLING.md
-    ├── INSTALLATION.md
-    ├── LIMITATIONS.md
-    └── SECURITY.md
+├── app.py
+├── assets/                 # Dashboard banner artwork
+├── config/                 # Application settings and demo IOC data
+├── database/               # SQLite schema and persistence layer
+├── docs/                   # Architecture, workflow, security and setup docs
+├── modules/                # Correlation, detection and risk analysis
+├── parsers/                # EVTX and login parsers
+├── tests/                  # Unit and evidence-driven test scripts
+└── requirements.txt
 ```
 
-The application folders (for example `modules/`, `parsers/`, `database/`, `tests/`, and `app.py`) will be added from the reviewed source project.
+## Quick start (Windows)
 
-## Safety and privacy
+Prerequisite: Python 3.11 or later.
 
-- Use this project only on systems and evidence you are authorized to examine.
-- Do not commit original EVTX files, PCAPs, endpoint exports, case databases, or investigation reports containing sensitive information.
-- Never commit credentials, API keys, access tokens, or private configuration.
-- Use synthetic or properly sanitized samples for demonstrations.
-- Review [Security](docs/SECURITY.md) and [Evidence Handling](docs/EVIDENCE_HANDLING.md) before publishing data.
+```powershell
+git clone https://github.com/Idreesalikhan/windows-endpoint-triage-threat-intelligence-analyzer.git
+cd windows-endpoint-triage-threat-intelligence-analyzer
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Known limitations
+The dashboard expects a local SQLite case database at `database/triage.db`. Initialize/populate it using the project's investigation pipeline and authorized evidence; a fresh clone does not contain case records or forensic evidence. Configure evidence paths in `config/settings.json` for your own lab.
 
-This is an analyst-assistance and triage tool, not an automated verdict engine. Detection coverage depends on available telemetry, collection configuration, parser support, and IOC quality. A lack of IOC matches does **not** establish that an endpoint is clean. Review [Limitations](docs/LIMITATIONS.md).
+### Hayabusa integration
 
-## Development status
+The repository does not bundle Hayabusa executable binaries. Download the appropriate release for your platform from the [official Hayabusa releases](https://github.com/Yamato-Security/hayabusa/releases), verify it, and configure its path locally if you use the integration. Hayabusa is an optional external tool, not a pip dependency.
 
-The project is being prepared for a reproducible public release. The next repository update will add the reviewed application source, dependency manifest, and tests. Until then, this repository is a documentation foundation rather than a runnable application.
+## Dependencies
+
+See [`requirements.txt`](requirements.txt).
+
+## Testing
+
+Run the test suite with:
+
+```powershell
+python -m pytest tests -q
+```
+
+Some scripts in `tests/` are evidence-driven and expect EVTX files under the configured evidence directory and/or a generated Hayabusa timeline under `output/`. They require a prepared lab dataset and are not expected to pass on a clean clone without evidence.
+
+## Security, privacy and limitations
+
+- Use only on systems and evidence you are authorized to investigate.
+- Never commit original EVTX files, endpoint exports, case databases, reports, credentials, API keys, or private company data.
+- Included IOC entries are synthetic testing indicators, not a live threat feed.
+- A zero IOC-match count does **not** prove an endpoint is clean.
+- Findings are analyst leads, not an automated verdict; validate detections against context and original evidence.
+- Review [`docs/EVIDENCE_HANDLING.md`](docs/EVIDENCE_HANDLING.md), [`docs/SECURITY.md`](docs/SECURITY.md), and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) · [DFIR workflow](docs/DFIR_WORKFLOW.md) · [Evidence handling](docs/EVIDENCE_HANDLING.md)
+- [Installation](docs/INSTALLATION.md) · [Limitations](docs/LIMITATIONS.md) · [Contributing](docs/CONTRIBUTING.md) · [Security policy](docs/SECURITY.md)
 
 ## Author
 
-**Idrees Ali**  
-GitHub: [@Idreesalikhan](https://github.com/Idreesalikhan)
+**Idrees Ali** · [GitHub @Idreesalikhan](https://github.com/Idreesalikhan)
